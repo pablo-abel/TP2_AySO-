@@ -1,0 +1,44 @@
+volumenes logicos antes de ampliar sitios a 4GB:
+  LV     VG          Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  salvas nodocentral -wi-a----- 5.00g                                                    
+  sitios nodocentral -wi-a----- 3.00g                                                    
+
+volumenes logicos con sitios en 4GB:
+  LV     VG          Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  salvas nodocentral -wi-a----- 5.00g                                                    
+  sitios nodocentral -wi-a----- 4.00g                                                    
+
+info final antes de la limpieza y desmontaje:
+
+  PV         VG          Fmt  Attr PSize    PFree   
+  /dev/sdc1  nodocentral lvm2 a--  1020.00m       0 
+  /dev/sdd1  nodocentral lvm2 a--    <2.00g 1012.00m
+  /dev/sde1  nodocentral lvm2 a--    <7.00g       0 
+
+  VG          #PV #LV #SN Attr   VSize  VFree   
+  nodocentral   3   2   0 wz--n- <9.99g 1012.00m
+
+  LV     VG          Attr       LSize Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  salvas nodocentral -wi-ao---- 5.00g                                                    
+  sitios nodocentral -wi-ao---- 4.00g                                                    
+
+lsblk -f:
+
+NAME                   FSTYPE      FSVER            LABEL           UUID                                   FSAVAIL FSUSE% MOUNTPOINTS
+loop0                  squashfs    4.0                                                                           0   100% /snap/core20/2669
+loop1                  squashfs    4.0                                                                           0   100% /snap/snapd/25577
+loop2                  squashfs    4.0                                                                           0   100% /snap/lxd/35819
+sda                                                                                                                       
+└─sda1                 ext4        1.0              cloudimg-rootfs ef652220-fa70-4cf6-8b22-15bb0f8debc8     36.8G     5% /
+sdb                    iso9660     Joliet Extension cidata          2025-10-23-11-16-13-00                                
+sdc                                                                                                                       
+└─sdc1                 LVM2_member LVM2 001                         2Ui5Q0-eJXd-YnZr-Qwv6-T2Sf-hPOZ-ljpbdX                
+  └─nodocentral-sitios ext4        1.0                              6bde88b8-d691-4b99-841f-32eaebb285ef      3.6G     0% /mnt/sitios
+sdd                                                                                                                       
+└─sdd1                 LVM2_member LVM2 001                         NAyKVv-gYp0-IuOh-kuyQ-cG8o-2mw8-kD9zhf                
+  ├─nodocentral-sitios ext4        1.0                              6bde88b8-d691-4b99-841f-32eaebb285ef      3.6G     0% /mnt/sitios
+  └─nodocentral-salvas ext4        1.0                              f798d695-8e79-439f-b0ba-23a5441350a2      4.6G     0% /mnt/salvas
+sde                                                                                                                       
+└─sde1                 LVM2_member LVM2 001                         PEEClb-ykc3-IxFW-SfPp-rP0e-WTHw-dTeIEG                
+  ├─nodocentral-sitios ext4        1.0                              6bde88b8-d691-4b99-841f-32eaebb285ef      3.6G     0% /mnt/sitios
+  └─nodocentral-salvas ext4        1.0                              f798d695-8e79-439f-b0ba-23a5441350a2      4.6G     0% /mnt/salvas

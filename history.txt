@@ -1,0 +1,101 @@
+    1  cd carpeta_compartida/
+    2  ls
+    3  git clone https://github.com/pablo-abel/TP2_AySO-.git
+    4  ls -l
+    5  cd TP2_AySO-/
+    6  ls
+    7  fdisk -l
+    8  sudo fdisk -l
+    9  lsblk -l
+   10  lsblk -f
+   11  sudo apt update 
+   12  sudo apt upgrade 
+   13  sudo apt install neofetch 
+   14  sudo apt install tree
+   15  neofetch 
+   16  ls
+   17  cd carpeta_compartida/
+   18  ls
+   19  cd TP2_AySO-
+   20  ls
+   21  sudo mkdir -p /mnt/{sitios,salvas,p{1..6}}
+   22  tree /mnt/
+   23  sudo fdisk -l
+   24  sudo fdisk /dev/sdc
+   25  sudo fdisk /dev/sdd
+   26  sudo fdisk /dev/sde
+   27  sudo pvcreate /dev/sdc
+   28  pvs
+   29  sudo pvs
+   30  sudo pvcreate /dev/sdc1
+   31  sudo pvcreate /dev/sdd1
+   32  sudo pvcreate /dev/sde1
+   33  sudo pvs
+   34  sudo vgcreate nodocentral /dev/sdc1 /dev/sdd1 /dev/sde1
+   35  sudo vgs
+   36  sudo lvcreate -L +3G nodocentral -n sitios
+   37  sudo lvcreate -L +5G nodocentral -n salvas
+   38  sudo lvs
+   39  sudo lvs > LVM.txt
+   40  less LVM.txt 
+   41  nano LVM.txt 
+   42  sudo fdisk -l
+   43  sudo lvextend -L +1G /dev/mapper/nodocentral-sitios
+   44  sudo lvs
+   45  sudo lvs >> LVM.txt
+   46  less LVM.txt 
+   47  sudo fdisk -l
+   48  sudo mkfs.ext4 /dev/mapper/nodocentral-sitios
+   49  sudo mkfs.ext4 /dev/mapper/nodocentral-salvas
+   50  sudo fdisk -f
+   51  sudo fdisk -l
+   52  lsblk -f
+   53  sudo mount /dev/mapper/nodocentral-sitios /mnt/sitios
+   54  sudo mount /dev/mapper/nodocentral-salvas /mnt/salvas
+   55  lsblk -f
+   56  nano LVM.txt 
+   57  sudo pvs >> LVM.txt
+   58  sudo vgs >> LVM.txt
+   59  sudo lvs >> LVM.txt
+   60  nano LVM.txt 
+   61  lsblk -f >> LVM.txt
+   62  nano LVM.txt 
+   63  sudo su
+   64  cat /mnt/sitios/prueba.txt 
+   65  sudo umount /mnt/sitios 
+   66  sudo umount /mnt/salvas 
+   67  lsblk -f 
+   68  sudo fdisk /dev/mapper/nodocentral-s
+   69  sudo fdisk -l
+   70  sudo lvremove /dev/mapper/nodocentral-sitios
+   71  sudo lvremove /dev/mapper/nodocentral-salvas 
+   72  sudo lvs
+   73  sudo vgremove nodocentral
+   74  sudo vgs
+   75  sudo pvremove /dev/sdc1
+   76  sudo pvremove /dev/sdd1
+   77  sudo pvremove /dev/sde1
+   78  sudo pvs
+   79  sudo fdisk /dev/sde
+   80  sudo fdisk /dev/sde -l
+   81  sudo fdisk /dev/sde -l > seis_particion_sde.txt
+   82  less seis_particion_sde.txt
+   83  sudo mkfs.ext4 /dev/sde1
+   84  sudo mkfs.ext4 /dev/sde2
+   85  sudo mkfs.ext4 /dev/sde3
+   86  sudo mkfs.ext4 /dev/sde5
+   87  sudo mkfs.ext4 /dev/sde6
+   88  sudo mkfs.ext4 /dev/sde7
+   89  sudo mount /dev/sde1 /mnt/p1
+   90  sudo mount /dev/sde2 /mnt/p2
+   91  sudo mount /dev/sde3 /mnt/p3
+   92  sudo mount /dev/sde5 /mnt/p4
+   93  sudo mount /dev/sde6 /mnt/p5
+   94  sudo mount /dev/sde7 /mnt/p6
+   95  lsblk -f
+   96  lsblk -f > seis_particion_sde.txt
+   97  nano seis_particion_sde.txt
+   98  sudo fdisk /dev/sde -l >> seis_particion_sde.txt
+   99  nano seis_particion_sde.txt
+  100  lsblk -l
+  101  history > history.txt

@@ -1,0 +1,40 @@
+lsblk -f:
+
+NAME   FSTYPE   FSVER            LABEL           UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+loop0  squashfs 4.0                                                                         0   100% /snap/core20/2669
+loop1  squashfs 4.0                                                                         0   100% /snap/snapd/25577
+loop2  squashfs 4.0                                                                         0   100% /snap/lxd/35819
+sda                                                                                                  
+└─sda1 ext4     1.0              cloudimg-rootfs ef652220-fa70-4cf6-8b22-15bb0f8debc8   36.8G     5% /
+sdb    iso9660  Joliet Extension cidata          2025-10-23-11-16-13-00                              
+sdc                                                                                                  
+└─sdc1                                                                                               
+sdd                                                                                                  
+└─sdd1                                                                                               
+sde                                                                                                  
+├─sde1 ext4     1.0                              8a56877e-ae29-4abd-925c-02647e767102  906.2M     0% /mnt/p1
+├─sde2 ext4     1.0                              ffee2b0e-a1f9-4836-8990-8337c3493cd2  906.2M     0% /mnt/p2
+├─sde3 ext4     1.0                              c98e13ae-e6c6-4559-9691-aedd80215900  906.2M     0% /mnt/p3
+├─sde4                                                                                               
+├─sde5 ext4     1.0                              0c16474b-f224-4b67-9e59-bbfa9dd0934f  906.2M     0% /mnt/p4
+├─sde6 ext4     1.0                              adc30f67-3db2-4d0f-a5d6-8c5bffcd2bf7  906.2M     0% /mnt/p5
+└─sde7 ext4     1.0                              d02a40e9-21e7-4180-95fe-9b43dd8bc571  906.2M     0% /mnt/p6
+
+fdisk /dev/sde -l:
+
+Disk /dev/sde: 7 GiB, 7516192768 bytes, 14680064 sectors
+Disk model: HARDDISK        
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: dos
+Disk identifier: 0xfdbce6a4
+
+Device     Boot    Start      End Sectors Size Id Type
+/dev/sde1           2048  2099199 2097152   1G 83 Linux
+/dev/sde2        2099200  4196351 2097152   1G 83 Linux
+/dev/sde3        4196352  6293503 2097152   1G 83 Linux
+/dev/sde4        6293504 14680063 8386560   4G  5 Extended
+/dev/sde5        6295552  8392703 2097152   1G 83 Linux
+/dev/sde6        8394752 10491903 2097152   1G 83 Linux
+/dev/sde7       10493952 12591103 2097152   1G 83 Linux
